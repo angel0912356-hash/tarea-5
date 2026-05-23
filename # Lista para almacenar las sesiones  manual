@@ -1,0 +1,41 @@
+# Lista para almacenar las sesiones
+sesiones = []
+
+# Cantidad de clientes a registrar
+cantidad = int(input("¿Cuántas sesiones desea ingresar?: "))
+
+# Ingreso de datos
+for i in range(cantidad):
+    print(f"\nSesión {i+1}")
+
+    id_cliente = input("Ingrese el ID del cliente: ")
+    duracion = int(input("Ingrese la duración en segundos: "))
+    clics = int(input("Ingrese la cantidad de clics: "))
+
+    # Guardar datos en la matriz
+    sesiones.append([id_cliente, duracion, clics])
+
+# Función para clasificar el compromiso
+def clasificar_compromiso(duracion, clics):
+
+    if duracion > 180 and clics > 8:
+        return "Alto"
+
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+
+    else:
+        return "Medio"
+
+# Mostrar informe final
+print("\n=== INFORME DE COMPROMISO ===")
+
+for sesion in sesiones:
+
+    id_cliente = sesion[0]
+    duracion = sesion[1]
+    clics = sesion[2]
+
+    clasificacion = clasificar_compromiso(duracion, clics)
+
+    print(f"Cliente {id_cliente}: {clasificacion}")
